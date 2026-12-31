@@ -1,0 +1,133 @@
+
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deepal by เซลล์นินจา</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f4;color:#14232d;font:16px system-ui,sans-serif}
+header{background:linear-gradient(120deg,#101b28,#254759);color:white;padding:48px 24px}
+header div,main{max-width:1000px;margin:auto}
+h1{font-size:clamp(30px,6vw,55px);margin:12px 0}
+small{letter-spacing:2px}
+main{padding:24px 16px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,select,a.cta{font:inherit;border:1px solid #cad5dc;border-radius:12px;padding:12px 16px;background:white;color:#14232d;cursor:pointer}
+button.active,a.cta{background:#174f60;color:white}
+select{width:100%;margin:12px 0 20px}
+article{background:white;border-radius:20px;padding:24px;box-shadow:0 8px 30px #1231}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.metric{background:#edf4f5;padding:16px;border-radius:12px}
+.metric strong{display:block;font-size:25px;color:#174f60}
+table{width:100%;border-collapse:collapse;margin:20px 0}
+td{padding:12px 4px;border-bottom:1px solid #e4e8eb}
+td:last-child{text-align:right;font-weight:600}
+a.cta{display:inline-block;text-decoration:none;margin:5px 0}
+footer{padding:24px 0;font-size:13px;color:#53636c}
+.notice{font-size:14px;color:#53636c}
+</style>
+<header>
+<div>
+<small>DEEPAL BY NINJA</small>
+<h1>เลือกรถที่ใช่<br>ในสไตล์ของคุณ</h1>
+<p>คู่มือรถ CHANGAN • เลือกรุ่น ดูสเปก และเปิดโบรชัวร์</p>
+</div>
+</header>
+<main>
+<nav id="nav"></nav>
+<p>เลือกรุ่นย่อย</p>
+<select id="grade" aria-label="เลือกรุ่นย่อย"></select>
+<article id="spec"></article>
+<footer>
+เว็บไซต์ตัวอย่างของผู้แนะนำการขาย ไม่ใช่เว็บไซต์ทางการของ CHANGAN • ข้อมูลจากโบรชัวร์ที่ตรวจสอบได้ ณ 31 ธันวาคม 2026 • รุ่นและล็อตอาจแตกต่างกัน • ระยะทาง NEDC เป็นผลทดสอบ ไม่ใช่ระยะทางใช้งานจริง
+</footer>
+</main>
+<script>
+const data=[
+["S05","Lite",238,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
+["S05","Plus",238,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
+["S05","Max",272,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
+["S05","Max Long Range",272,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
+["S05","REEV Plus",218,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
+["S05","REEV Max",218,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
+["Q05","Max",163,462,51.9,6.6,162,"4,435 × 1,855 × 1,600","FWD","https://www.changan.co.th/images/nevo/q05/pdf/Q05-Specs-sheet-en.pdf"],
+["Q05","Ultra",163,462,51.9,6.6,162,"4,435 × 1,855 × 1,600","FWD","https://www.changan.co.th/images/nevo/q05/pdf/Q05-Specs-sheet-en.pdf"],
+["S07","NEW S07",258,485,68.8,6.6,167,"4,750 × 1,930 × 1,625","RWD","https://api-www.changan.co.th/uploads/NEW_S07_Brochure_EN_620b9c3590.pdf"],
+["S07 ICONIC","Ultra Long Range Iconic Edition",258,585,77.94,null,200,"4,750 × 1,930 × 1,625","RWD","https://api-www.changan.co.th/uploads/AW_Brochure_DEEPAL_New_S07_A4_Horizontal_ENG_3b268c24a5.pdf"]
+];
+
+let g="S05";
+
+const nav=document.querySelector("#nav"),
+grade=document.querySelector("#grade"),
+spec=document.querySelector("#spec");
+
+const val=(x,u="")=>x==null?"รอตรวจสอบ":x+" "+u;
+
+function choose(v){
+g=v;
+[...nav.children].forEach(b=>
+b.classList.toggle("active",b.textContent===g));
+grade.innerHTML=data.filter(x=>x[0]===g)
+.map((x,i)=>`<option value="${i}">${x[1]}</option>`).join("");
+render();
+}
+
+function render(){
+let x=data.filter(x=>x[0]===g)[+grade.value||0];
+
+spec.innerHTML=`
+<small>TECHNICAL SPECIFICATIONS</small>
+<h2>${g} · ${x[1]}</h2>
+<section>
+${[
+["ระยะทาง NEDC",x[3],"กม."],
+["กำลังสูงสุด",x[2],"PS"],
+["แบตเตอรี่",x[4],"kWh"]
+].map(([a,b,c])=>`
+<div class="metric">
+${a}<strong>${val(b,c)}</strong>
+</div>`).join("")}
+</section>
+<table>
+${[
+["ขนาดตัวรถ (มม.)",x[7]],
+["ระบบขับเคลื่อน",x[8]],
+["ชาร์จ AC",val(x[5],"kW")],
+["ชาร์จ DC",val(x[6],"kW")]
+].map(([a,b])=>`
+<tr><td>${a}</td><td>${b}</td></tr>`).join("")}
+</table>
+<p>${g==="Q05"?
+(x[1]==="Ultra"?
+"ล้อ 18 นิ้ว • V2L • หลังคากระจก • ฝาท้ายไฟฟ้า":
+"ล้อ 17 นิ้ว • ขับเคลื่อนล้อหน้า"):
+g==="S07 ICONIC"?
+"ช่วงล่าง FSD • ระบบช่วยจอด • ชาร์จ 30–80% ประมาณ 15 นาที":""}</p>
+<p class="notice">
+ตรวจสอบอุปกรณ์และรายละเอียดทั้งหมดจากโบรชัวร์ก่อนจอง
+</p>
+<a class="cta" href="${x[9]}" target="_blank" rel="noopener">
+เปิดโบรชัวร์ฉบับเต็ม ↗
+</a>
+<hr>
+<h3>สนใจทดลองขับหรือสอบถามโปรโมชั่น</h3>
+<a class="cta" href="tel:0982593390">
+โทร 098-259-3390
+</a>
+<a class="cta" href="https://line.me/R/ti/p/@Saleninja">
+LINE @Saleninja
+</a>`;
+}
+
+for(let v of [...new Set(data.map(x=>x[0]))]){
+let b=document.createElement("button");
+b.textContent=v;
+b.onclick=()=>choose(v);
+nav.append(b);
+}
+grade.onchange=render;
+choose(g);
+</script>
+</html>
