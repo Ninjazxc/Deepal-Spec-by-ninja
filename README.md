@@ -1,1 +1,0 @@
-# Deepal-Spec-by-ninja
