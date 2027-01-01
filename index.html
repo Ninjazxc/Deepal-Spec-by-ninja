@@ -40,21 +40,17 @@ footer{padding:24px 0;font-size:13px;color:#53636c}
 <select id="grade" aria-label="เลือกรุ่นย่อย"></select>
 <article id="spec"></article>
 <footer>
-เว็บไซต์ตัวอย่างของผู้แนะนำการขาย ไม่ใช่เว็บไซต์ทางการของ CHANGAN • ข้อมูลจากโบรชัวร์ที่ตรวจสอบได้ ณ 31 ธันวาคม 2026 • รุ่นและล็อตอาจแตกต่างกัน • ระยะทาง NEDC เป็นผลทดสอบ ไม่ใช่ระยะทางใช้งานจริง
+เว็บไซต์ตัวอย่างของผู้แนะนำการขาย ไม่ใช่เว็บไซต์ทางการของ CHANGAN • ข้อมูลจากโบรชัวร์ที่ตรวจสอบได้ ณ 1 มกราคม 2027 • รุ่นและล็อตอาจแตกต่างกัน • ระยะทาง NEDC เป็นผลทดสอบ ไม่ใช่ระยะทางใช้งานจริง • ระยะทางของ REEV ระบุเฉพาะการขับด้วยไฟฟ้า
 </footer>
 </main>
 <script>
 const data=[
-["S05","Lite",238,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
-["S05","Plus",238,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
-["S05","Max",272,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
-["S05","Max Long Range",272,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
-["S05","REEV Plus",218,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
-["S05","REEV Max",218,null,null,null,null,"4,620 × 1,900 × 1,600","RWD","https://api.www.changan.co.th/uploads/AW_Leaflet_DEEPAL_S05_Eng_Version_0f931fe7b9.pdf"],
+["S05","BEV Max",272,470,56.12,7,151.5,"4,620 × 1,900 × 1,600","RWD","https://api-www.changan.co.th/uploads/S05_Brochure_TH_b92d1a256f.pdf"],
+["S05","REEV Max",218,170,27.28,7,54.5,"4,620 × 1,900 × 1,600","RWD","https://api-www.changan.co.th/uploads/S05_Brochure_TH_b92d1a256f.pdf"],
 ["Q05","Max",163,462,51.9,6.6,162,"4,435 × 1,855 × 1,600","FWD","https://www.changan.co.th/images/nevo/q05/pdf/Q05-Specs-sheet-en.pdf"],
 ["Q05","Ultra",163,462,51.9,6.6,162,"4,435 × 1,855 × 1,600","FWD","https://www.changan.co.th/images/nevo/q05/pdf/Q05-Specs-sheet-en.pdf"],
 ["S07","NEW S07",258,485,68.8,6.6,167,"4,750 × 1,930 × 1,625","RWD","https://api-www.changan.co.th/uploads/NEW_S07_Brochure_EN_620b9c3590.pdf"],
-["S07 ICONIC","Ultra Long Range Iconic Edition",258,585,77.94,null,200,"4,750 × 1,930 × 1,625","RWD","https://api-www.changan.co.th/uploads/AW_Brochure_DEEPAL_New_S07_A4_Horizontal_ENG_3b268c24a5.pdf"]
+["S07 ICONIC","Ultra Long Range Iconic Edition",258,585,77.94,9.9,200,"4,750 × 1,930 × 1,625","RWD","https://api-www.changan.co.th/uploads/AW_Brochure_DEEPAL_New_S07_A4_Horizontal_ENG_3b268c24a5.pdf"]
 ];
 
 let g="S05";
@@ -82,7 +78,7 @@ spec.innerHTML=`
 <h2>${g} · ${x[1]}</h2>
 <section>
 ${[
-["ระยะทาง NEDC",x[3],"กม."],
+[x[1]==="REEV Max"?"ระยะทางไฟฟ้า NEDC":"ระยะทาง NEDC",x[3],"กม."],
 ["กำลังสูงสุด",x[2],"PS"],
 ["แบตเตอรี่",x[4],"kWh"]
 ].map(([a,b,c])=>`
